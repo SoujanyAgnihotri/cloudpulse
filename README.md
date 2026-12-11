@@ -59,8 +59,10 @@ cd cloudpulse
 docker compose up --build
 ```
 
-- Website: <http://localhost:8080>
+- Website: <http://localhost:8090>
 - API health check: <http://localhost:7071/api/health>
+
+> Port 8090 is used because 8080 is often taken by Jenkins or Tomcat. If 8090 or 7071 is busy on your machine, change the left-hand number under `ports:` in `docker-compose.yml` (and `PUBLIC_BASE_URL`).
 
 Try it: paste `github.com`, click **Check**, then **Keep watching**. Within a minute or two your status page starts filling in.
 
@@ -164,7 +166,7 @@ All settings are environment variables (Function App settings on Azure). See [`b
 | Variable | Default | Notes |
 |---|---|---|
 | `DATABASE_URL` | SQLite | Azure SQL: `mssql+pyodbc://…?driver=ODBC+Driver+18+for+SQL+Server` |
-| `PUBLIC_BASE_URL` | `http://localhost:8080` | Website address used in alert links |
+| `PUBLIC_BASE_URL` | `http://localhost:8090` | Website address used in alert links |
 | `CLOUDPULSE_REGION` | `local` | Stored on every check result |
 | `FAILURES_TO_OPEN_INCIDENT` | `2` | Failed checks in a row before an outage opens |
 | `ACS_CONNECTION_STRING`, `ACS_SENDER_ADDRESS` | – | Email via Azure Communication Services (Key Vault reference) |

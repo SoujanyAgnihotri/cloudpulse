@@ -27,7 +27,7 @@ DATABASE_URL = _env("DATABASE_URL", "sqlite:////tmp/cloudpulse.db")
 REGION = _env("CLOUDPULSE_REGION", "local")
 
 # Public address of the website, used to build status-page and manage links.
-PUBLIC_BASE_URL = (_env("PUBLIC_BASE_URL", "http://localhost:8080") or "").rstrip("/")
+PUBLIC_BASE_URL = (_env("PUBLIC_BASE_URL", "http://localhost:8090") or "").rstrip("/")
 
 # Checks
 CHECK_TIMEOUT_SECONDS = float(_env("CHECK_TIMEOUT_SECONDS", "10"))

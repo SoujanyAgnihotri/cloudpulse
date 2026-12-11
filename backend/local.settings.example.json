@@ -5,11 +5,11 @@
     "AzureWebJobsStorage": "UseDevelopmentStorage=true",
     "AzureWebJobsFeatureFlags": "EnableWorkerIndexing",
     "DATABASE_URL": "sqlite:///cloudpulse-dev.db",
-    "PUBLIC_BASE_URL": "http://localhost:8080",
+    "PUBLIC_BASE_URL": "http://localhost:8090",
     "CLOUDPULSE_REGION": "local",
     "IP_HASH_SALT": "local-dev-salt"
   },
   "Host": {
-    "CORS": "http://localhost:8080"
+    "CORS": "http://localhost:8090"
   }
 }
