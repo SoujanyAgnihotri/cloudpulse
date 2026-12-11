@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CloudPulse – Is your site up?</title>
+  <meta name="description" content="Paste a link to check if a website is up, then keep watching it for free.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="/">Cloud<span>Pulse</span></a>
+  </header>
+
+  <main>
+    <h1>Is your site up?</h1>
+    <p class="lead">Paste a link. We'll check it right now, and keep watching it for you if you want.</p>
+
+    <form class="check" id="check-form" autocomplete="off">
+      <input type="text" id="url" placeholder="example.com" aria-label="Website address" required>
+      <button type="submit" id="check-btn">Check</button>
+    </form>
+    <div id="check-error" class="error hidden" role="alert"></div>
+
+    <section id="result" class="card hidden" aria-live="polite">
+      <div class="row" style="justify-content: space-between">
+        <span id="result-pill" class="pill"></span>
+        <span id="result-url" class="muted small"></span>
+      </div>
+      <div id="result-reason" class="notice hidden"></div>
+      <div class="grid">
+        <div class="stat"><div class="label">Response time</div><div class="value" id="r-time">–</div></div>
+        <div class="stat"><div class="label">Status code</div><div class="value" id="r-code">–</div></div>
+        <div class="stat"><div class="label">SSL certificate</div><div class="value" id="r-ssl">–</div></div>
+        <div class="stat"><div class="label">DNS lookup</div><div class="value" id="r-dns">–</div></div>
+      </div>
+      <p class="muted small" id="r-meta"></p>
+
+      <div id="watch-box">
+        <h2 style="margin-top: 18px">Keep watching this site</h2>
+        <p class="muted small" style="margin-top: 0">We'll check it every minute, build an uptime history and give you a public status page. No account needed.</p>
+        <form class="check" id="watch-form" autocomplete="off">
+          <input type="text" id="watch-name" placeholder="Name (optional), e.g. My portfolio" maxlength="120">
+          <button type="submit" id="watch-btn">Keep watching</button>
+        </form>
+        <div id="watch-error" class="error hidden" role="alert"></div>
+      </div>
+
+      <div id="watching" class="hidden">
+        <h2 style="margin-top: 18px">You're all set 🎉</h2>
+        <p class="small" style="margin: 0">Public status page – share it with anyone:</p>
+        <div class="copy"><input type="text" id="status-link" readonly><button type="button" class="secondary" id="copy-status">Copy</button></div>
+        <p class="small" style="margin: 0"><strong>Private manage link</strong> – save this! It's the only way to change settings, add alerts or delete the monitor:</p>
+        <div class="copy"><input type="text" id="manage-link" readonly><button type="button" class="secondary" id="copy-manage">Copy</button></div>
+        <div class="row">
+          <a id="open-status" href="#"><button type="button">Open status page</button></a>
+          <a id="open-manage" href="#"><button type="button" class="secondary">Add email or Discord alerts</button></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li>Paste any public website or API link and get an instant health check.</li>
+        <li>Click <em>Keep watching</em> to check it every minute, around the clock.</li>
+        <li>Get an alert by email, Discord or Slack the moment it goes down, and when it comes back.</li>
+      </ol>
+      <p class="muted small">Built on Azure Functions, Queue Storage, Azure SQL and Static Web Apps.</p>
+    </section>
+
+    <footer>CloudPulse · serverless uptime monitoring</footer>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

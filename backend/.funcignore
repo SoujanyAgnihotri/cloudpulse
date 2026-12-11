@@ -1,0 +1,7 @@
+.git*
+.venv
+__pycache__
+tests
+Dockerfile
+local.settings.json
+requirements-dev.txt

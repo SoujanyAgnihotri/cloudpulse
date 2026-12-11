@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Manage monitor – CloudPulse</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="/">Cloud<span>Pulse</span></a>
+  </header>
+
+  <main>
+    <div id="load-error" class="error hidden" role="alert"></div>
+
+    <div id="page" class="hidden">
+      <h1 id="title" style="margin-bottom: 4px">Manage monitor</h1>
+      <p class="lead"><a id="status-link" href="#">View public status page →</a></p>
+
+      <section class="card">
+        <h2>Settings</h2>
+        <form id="settings-form">
+          <label class="small muted" for="name">Name</label>
+          <div class="row" style="margin-bottom: 12px"><input type="text" id="name" maxlength="120"></div>
+          <label class="small muted" for="interval">Check every</label>
+          <div class="row" style="margin-bottom: 12px">
+            <select id="interval">
+              <option value="60">1 minute</option>
+              <option value="300">5 minutes</option>
+              <option value="600">10 minutes</option>
+              <option value="1800">30 minutes</option>
+              <option value="3600">1 hour</option>
+            </select>
+          </div>
+          <div class="row">
+            <button type="submit">Save</button>
+            <button type="button" class="secondary" id="toggle-active"></button>
+          </div>
+        </form>
+        <div id="settings-msg" class="notice hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>Alerts</h2>
+        <p class="muted small" style="margin-top: 0">We'll message you when the site goes down and when it comes back up.</p>
+        <ul class="incidents" id="alerts"></ul>
+        <form id="alert-form" class="row" style="margin-top: 12px">
+          <select id="alert-kind" style="flex: 0 0 140px">
+            <option value="email">Email</option>
+            <option value="discord">Discord webhook</option>
+            <option value="slack">Slack webhook</option>
+          </select>
+          <input type="text" id="alert-target" placeholder="you@example.com">
+          <button type="submit" id="alert-btn">Add</button>
+        </form>
+        <div id="alert-error" class="error hidden" role="alert"></div>
+        <div id="alert-msg" class="notice hidden"></div>
+      </section>
+
+      <section class="card">
+        <h2>Delete monitor</h2>
+        <p class="muted small" style="margin-top: 0">Stops all checks and permanently deletes the history and status page.</p>
+        <button type="button" class="danger" id="delete-btn">Delete monitor</button>
+      </section>
+    </div>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script src="/manage.js"></script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Confirm alerts – CloudPulse</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="/">Cloud<span>Pulse</span></a>
+  </header>
+  <main>
+    <h1 id="title">Confirm email alerts</h1>
+    <p class="lead" id="message">Click the button to start receiving alerts at this address.</p>
+    <button type="button" id="confirm-btn">Confirm alerts</button>
+    <div id="error" class="error hidden" role="alert"></div>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script>
+    // A button (not an automatic request) so email link scanners can't confirm on the user's behalf.
+    const verifyToken = new URLSearchParams(location.search).get("token");
+    $("#confirm-btn").addEventListener("click", async () => {
+      $("#error").classList.add("hidden");
+      try {
+        const data = await api("/alerts/verify", { method: "POST", body: { token: verifyToken } });
+        $("#title").textContent = "Alerts confirmed ✅";
+        $("#message").textContent = `You'll get an email when ${data.monitor || "your site"} goes down or comes back up.`;
+        $("#confirm-btn").classList.add("hidden");
+      } catch (err) {
+        showError($("#error"), err.message);
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+local.settings.json
+*.db
+*.db-*
+.env
+.DS_Store
+.vscode/
+__azurite_db_*
+__blobstorage__/
+__queuestorage__/

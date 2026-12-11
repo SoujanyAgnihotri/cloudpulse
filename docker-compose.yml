@@ -1,0 +1,41 @@
+# Run the whole of CloudPulse on your laptop:  docker compose up --build
+# Website: http://localhost:8080   API: http://localhost:7071/api/health
+services:
+  azurite:
+    # Local emulator for Azure Storage (queues + the Functions timer/lease storage)
+    image: mcr.microsoft.com/azure-storage/azurite
+    command: azurite --blobHost 0.0.0.0 --queueHost 0.0.0.0 --tableHost 0.0.0.0 --skipApiVersionCheck --loose
+    ports:
+      - "10000:10000"
+      - "10001:10001"
+      - "10002:10002"
+
+  backend:
+    build: ./backend
+    environment:
+      FUNCTIONS_WORKER_RUNTIME: python
+      AzureWebJobsFeatureFlags: EnableWorkerIndexing
+      AzureWebJobsStorage: "DefaultEndpointsProtocol=http;AccountName=devstoreaccount1;AccountKey=Eby8vdM02xNOcqFlqUwJPLlmEtlCDXJ1OUzFT50uSRZ6IFsuFq2UVErCz4I6tq/K1SZFPTOtr/KBHBeksoGMGw==;BlobEndpoint=http://azurite:10000/devstoreaccount1;QueueEndpoint=http://azurite:10001/devstoreaccount1;TableEndpoint=http://azurite:10002/devstoreaccount1;"
+      DATABASE_URL: sqlite:////data/cloudpulse.db
+      PUBLIC_BASE_URL: http://localhost:8080
+      CLOUDPULSE_REGION: local-docker
+      IP_HASH_SALT: local-dev-salt
+    volumes:
+      - cloudpulse-data:/data
+    ports:
+      - "7071:80"
+    depends_on:
+      - azurite
+
+  frontend:
+    image: nginx:alpine
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+      - ./nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  cloudpulse-data:

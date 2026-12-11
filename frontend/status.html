@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Status – CloudPulse</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site">
+    <a class="logo" href="/">Cloud<span>Pulse</span></a>
+    <span class="muted small" id="refreshed"></span>
+  </header>
+
+  <main>
+    <div id="load-error" class="error hidden" role="alert"></div>
+
+    <div id="page" class="hidden">
+      <h1 id="name" style="margin-bottom: 4px"></h1>
+      <p class="lead"><a id="url" href="#" rel="noopener nofollow" target="_blank"></a></p>
+
+      <section class="card">
+        <div class="row" style="justify-content: space-between">
+          <span id="pill" class="pill"></span>
+          <span class="muted small" id="last-checked"></span>
+        </div>
+        <div id="reason" class="notice hidden"></div>
+        <div class="grid">
+          <div class="stat"><div class="label">Uptime 24h</div><div class="value" id="u24">–</div></div>
+          <div class="stat"><div class="label">Uptime 7 days</div><div class="value" id="u7">–</div></div>
+          <div class="stat"><div class="label">Uptime 30 days</div><div class="value" id="u30">–</div></div>
+          <div class="stat"><div class="label">Avg response 24h</div><div class="value" id="avg">–</div></div>
+          <div class="stat"><div class="label">SSL certificate</div><div class="value" id="ssl">–</div></div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Last 30 days</h2>
+        <div class="bars" id="bars" aria-label="Daily uptime for the last 30 days"></div>
+        <div class="row muted small" style="justify-content: space-between"><span>30 days ago</span><span>Today</span></div>
+      </section>
+
+      <section class="card">
+        <h2>Response time (24 hours)</h2>
+        <svg class="chart" id="chart" viewBox="0 0 600 120" preserveAspectRatio="none" role="img" aria-label="Response time over the last 24 hours"></svg>
+        <p class="muted small" id="chart-empty">Not enough data yet – check back in a few minutes.</p>
+      </section>
+
+      <section class="card">
+        <h2>Incidents</h2>
+        <ul class="incidents" id="incidents"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Add a badge to your README</h2>
+        <p><img id="badge" alt="uptime badge"></p>
+        <div class="copy"><input type="text" id="badge-md" readonly><button type="button" class="secondary" id="copy-badge">Copy</button></div>
+      </section>
+    </div>
+
+    <footer>Monitored by <a href="/">CloudPulse</a></footer>
+  </main>
+
+  <script src="/config.js"></script>
+  <script src="/common.js"></script>
+  <script src="/status.js"></script>
+</body>
+</html>
